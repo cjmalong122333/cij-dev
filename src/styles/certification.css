@@ -1,6 +1,6 @@
 .certification-section {
-  margin-top: 3.75rem;
-  margin-bottom: 3rem;
+  margin-top: clamp(2rem, 4.5vw, 3.75rem);
+  margin-bottom: 0.5rem;
 }
 
 .certification-list {
@@ -14,8 +14,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
-  padding: 2rem 0;
+  gap: 1.25rem 2rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem) 0;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -23,17 +23,23 @@
   border-bottom: none;
 }
 
+.certification-info {
+  min-width: 0;
+}
+
 .certification-title {
-  font-size: 1.25rem;
+  font-size: clamp(1.08rem, 1.8vw, 1.25rem);
   font-weight: 400;
   line-height: 1.3;
   color: var(--text-primary);
+  overflow-wrap: break-word;
 }
 
 .certification-desc {
   margin-top: 0.45rem;
   font-size: 0.85rem;
   color: var(--text-muted);
+  overflow-wrap: break-word;
 }
 
 .certification-status {
@@ -45,14 +51,9 @@
 }
 
 @media (max-width: 680px) {
-  .certification-section {
-    margin-top: 2.5rem;
-  }
-
   .certification-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.85rem;
-    padding: 1.5rem 0;
+    gap: 0.75rem;
   }
 }

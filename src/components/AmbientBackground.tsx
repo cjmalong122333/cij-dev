@@ -49,6 +49,7 @@ export function AmbientBackground({ isHome }: AmbientBackgroundProps) {
 
     let width = window.innerWidth
     let height = window.innerHeight
+    let lastSeedWidth = width
     let dpr = Math.min(window.devicePixelRatio || 1, 2)
     let particles = createParticles(
       width,
@@ -65,8 +66,10 @@ export function AmbientBackground({ isHome }: AmbientBackgroundProps) {
     }
 
     const resize = () => {
-      width = window.innerWidth
-      height = window.innerHeight
+      const nextWidth = window.innerWidth
+      const nextHeight = window.innerHeight
+      width = nextWidth
+      height = nextHeight
       dpr = Math.min(window.devicePixelRatio || 1, 2)
       canvas.width = Math.floor(width * dpr)
       canvas.height = Math.floor(height * dpr)
@@ -78,12 +81,15 @@ export function AmbientBackground({ isHome }: AmbientBackgroundProps) {
         24,
         Math.min(48, Math.floor((width * height) / 36000)),
       )
-      if (Math.abs(particles.length - targetCount) > 6) {
+      const widthChangedSignificantly = Math.abs(width - lastSeedWidth) > 48
+      if (widthChangedSignificantly && Math.abs(particles.length - targetCount) > 6) {
+        lastSeedWidth = width
         particles = createParticles(width, height, targetCount)
       }
     }
 
     const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return
       pointer.targetX = event.clientX
       pointer.targetY = event.clientY
       pointer.active = true
@@ -229,6 +235,7 @@ export function AmbientBackground({ isHome }: AmbientBackgroundProps) {
     window.addEventListener('resize', resize)
     window.addEventListener('pointermove', handlePointerMove, { passive: true })
     window.addEventListener('pointerleave', handlePointerLeave)
+    window.addEventListener('pointercancel', handlePointerLeave)
     reducedMotionQuery.addEventListener('change', handleMotionChange)
 
     drawFrame(!prefersReducedMotion)
@@ -241,6 +248,7 @@ export function AmbientBackground({ isHome }: AmbientBackgroundProps) {
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('pointerleave', handlePointerLeave)
+      window.removeEventListener('pointercancel', handlePointerLeave)
       reducedMotionQuery.removeEventListener('change', handleMotionChange)
     }
   }, [])

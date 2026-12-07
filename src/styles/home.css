@@ -1,19 +1,26 @@
 .home-page {
+  min-height: calc(100svh - var(--nav-offset));
+  min-height: calc(100dvh - var(--nav-offset));
+  display: flex;
+  flex-direction: column;
   justify-content: space-between;
+  padding-top: clamp(2rem, 6vh, 4.5rem);
+  padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
 }
 
 .home-hero {
-  margin-top: clamp(5rem, 13vh, 9.5rem);
+  margin-top: clamp(1.5rem, 7vh, 5.5rem);
 }
 
 .home-hero-title {
-  margin-top: 1.4rem;
+  margin-top: 0;
   font-family: var(--font-display);
-  font-size: clamp(3.35rem, 7.2vw, 5.6rem);
+  font-size: clamp(2.45rem, 7.2vw, 5.6rem);
   font-weight: 400;
   line-height: 1.02;
   letter-spacing: -0.025em;
   color: var(--text-cream);
+  overflow-wrap: break-word;
 }
 
 .home-hero-typing {
@@ -62,20 +69,20 @@
 }
 
 .home-highlights {
-  margin-top: clamp(5rem, 16vh, 11rem);
+  margin-top: clamp(2.75rem, 10vh, 8rem);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.25rem;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
 }
 
 .home-highlight-card {
   background: none;
   border: none;
   border-top: 1px solid var(--border-subtle);
-  padding: 1.5rem 0 0.75rem;
+  padding: 1.35rem 0 0.75rem;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s ease;
+  transition: border-color var(--duration-transition) var(--ease-architectural);
 }
 
 .home-highlight-card:hover {
@@ -92,31 +99,50 @@
   font-size: 1rem;
   font-weight: 400;
   color: var(--text-primary);
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition:
+    color var(--duration-transition) var(--ease-architectural),
+    transform var(--duration-transition) var(--ease-architectural);
 }
 
 .home-highlight-card:hover .home-highlight-label {
   color: var(--text-cream);
-  transform: translateX(2px);
+  transform: translateX(3px);
 }
 
-.home-footer {
-  margin-top: 4rem;
-  padding-top: 1rem;
-}
+@media (max-width: 640px) {
+  .home-page {
+    min-height: auto;
+    padding-top: 1.75rem;
+    padding-bottom: 2.75rem;
+  }
 
-@media (max-width: 720px) {
   .home-hero {
-    margin-top: 3.75rem;
+    margin-top: 1.25rem;
   }
 
   .home-highlights {
-    margin-top: 4rem;
+    margin-top: 3rem;
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1rem;
   }
 
   .home-highlight-card {
-    padding: 1.15rem 0 0.5rem;
+    padding: 1.05rem 0 0.5rem;
+  }
+}
+
+@media (max-height: 560px) {
+  .home-page {
+    min-height: auto;
+    padding-top: 1.25rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .home-hero {
+    margin-top: 0.75rem;
+  }
+
+  .home-highlights {
+    margin-top: 2.25rem;
   }
 }

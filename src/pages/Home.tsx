@@ -20,9 +20,13 @@ const HOME_HIGHLIGHTS: ReadonlyArray<{ label: string; target: PageId }> = [
 
 export function Home({ onNavigate }: HomeProps) {
   return (
-    <main className="page-main home-page">
+    <section
+      id="home"
+      data-page-section="home"
+      className="page-section home-page is-revealed"
+      aria-labelledby="home-hero-title"
+    >
       <section className="home-hero" aria-labelledby="home-hero-title">
-        <p className="page-eyebrow">PORTFOLIO / CHRISTIAN JAY</p>
         <h1 id="home-hero-title" className="home-hero-title">
           Christian Jay
           <br />
@@ -43,11 +47,7 @@ export function Home({ onNavigate }: HomeProps) {
           </button>
         ))}
       </section>
-
-      <footer className="home-footer">
-        <span className="page-footer-text">Christian Jay</span>
-      </footer>
-    </main>
+    </section>
   )
 }
 

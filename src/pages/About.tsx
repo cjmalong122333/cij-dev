@@ -8,20 +8,25 @@ const CAPABILITIES: ReadonlyArray<string> = [
 
 export function About() {
   return (
-    <main className="page-main about-page">
-      <section className="page-header" aria-labelledby="about-hero-title">
+    <section
+      id="about"
+      data-page-section="about"
+      className="page-section page-section--divided about-page"
+      aria-labelledby="about-hero-title"
+    >
+      <div className="page-header">
         <p className="page-eyebrow">ABOUT</p>
-        <h1 id="about-hero-title" className="page-hero-title">
+        <h2 id="about-hero-title" className="page-hero-title">
           A little about me.
-        </h1>
+        </h2>
         <p className="page-subtitle">Christian Jay Malong</p>
-      </section>
+      </div>
 
-      <section className="about-content" aria-label="Biography and focus areas">
+      <div className="about-content" aria-label="Biography and focus areas">
         <div className="about-bio">
-          <h2 className="about-bio-heading">
+          <h3 className="about-bio-heading">
             From the first idea to the final detail.
-          </h2>
+          </h3>
           <p className="about-bio-copy">
             Your story belongs here. Add a short introduction about your
             background, what you build, and what you&apos;re looking for next.
@@ -39,19 +44,14 @@ export function About() {
           </ul>
 
           <div className="about-experience">
-            <h3 className="about-experience-title">Experience</h3>
+            <h4 className="about-experience-title">Experience</h4>
             <p className="about-experience-copy">
               Experience details to be added.
             </p>
           </div>
         </div>
-      </section>
-
-      <footer className="page-footer page-footer--divided">
-        <span className="page-footer-text">Christian Jay Malong</span>
-        <span className="page-footer-text">About / CIJ</span>
-      </footer>
-    </main>
+      </div>
+    </section>
   )
 }
 

@@ -30,36 +30,36 @@ const CERTIFICATIONS: ReadonlyArray<CertificationItem> = [
 
 export function Certifications() {
   return (
-    <main className="page-main certification-page">
-      <section className="page-header" aria-labelledby="certification-hero-title">
+    <section
+      id="certification"
+      data-page-section="certification"
+      className="page-section page-section--divided certification-page"
+      aria-labelledby="certification-hero-title"
+    >
+      <div className="page-header">
         <p className="page-eyebrow">02 / CERTIFICATION</p>
-        <h1 id="certification-hero-title" className="page-hero-title">
+        <h2 id="certification-hero-title" className="page-hero-title">
           Always learning.
-        </h1>
+        </h2>
         <p className="page-subtitle">
           A space for the credentials behind the work.
         </p>
-      </section>
+      </div>
 
-      <section className="certification-section" aria-label="Certifications list">
+      <div className="certification-section" aria-label="Certifications list">
         <ul className="certification-list">
           {CERTIFICATIONS.map((item) => (
             <li key={item.id} className="certification-row">
               <div className="certification-info">
-                <h2 className="certification-title">{item.title}</h2>
+                <h3 className="certification-title">{item.title}</h3>
                 <p className="certification-desc">{item.description}</p>
               </div>
               <span className="certification-status">{item.status}</span>
             </li>
           ))}
         </ul>
-      </section>
-
-      <footer className="page-footer page-footer--divided">
-        <span className="page-footer-text">Christian Jay Malong</span>
-        <span className="page-footer-text">Certification / CIJ</span>
-      </footer>
-    </main>
+      </div>
+    </section>
   )
 }
 

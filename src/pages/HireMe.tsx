@@ -27,20 +27,25 @@ export function HireMe() {
   }
 
   return (
-    <main className="page-main hireme-page">
-      <section className="page-header" aria-labelledby="hireme-hero-title">
+    <section
+      id="hire-me"
+      data-page-section="hire-me"
+      className="page-section page-section--divided hireme-page"
+      aria-labelledby="hireme-hero-title"
+    >
+      <div className="page-header">
         <p className="page-eyebrow">04 / HIRE ME</p>
-        <h1 id="hireme-hero-title" className="page-hero-title">
+        <h2 id="hireme-hero-title" className="page-hero-title">
           Let&rsquo;s build something.
-        </h1>
+        </h2>
         <p className="page-subtitle">
           Have an idea, a project, or an opportunity? Let&apos;s talk.
         </p>
-      </section>
+      </div>
 
-      <section className="hireme-layout" aria-label="Contact and inquiry form">
+      <div className="hireme-layout" aria-label="Contact and inquiry form">
         <div className="hireme-intro">
-          <h2 className="hireme-intro-heading">Start with a hello.</h2>
+          <h3 className="hireme-intro-heading">Start with a hello.</h3>
           <p className="hireme-intro-copy">
             Tell me what you have in mind, what you need, and when you&apos;d
             like to get started.
@@ -111,13 +116,8 @@ export function HireMe() {
             </button>
           </div>
         </form>
-      </section>
-
-      <footer className="page-footer page-footer--divided">
-        <span className="page-footer-text">Christian Jay Malong</span>
-        <span className="page-footer-text">Hire me / CIJ</span>
-      </footer>
-    </main>
+      </div>
+    </section>
   )
 }
 

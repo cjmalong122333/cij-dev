@@ -1,0 +1,77 @@
+.home-page {
+  justify-content: space-between;
+}
+
+.home-hero {
+  margin-top: clamp(5rem, 13vh, 9.5rem);
+}
+
+.home-hero-title {
+  margin-top: 1.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(3.35rem, 7.2vw, 5.6rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--text-cream);
+}
+
+.home-highlights {
+  margin-top: clamp(5rem, 16vh, 11rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+}
+
+.home-highlight-card {
+  background: none;
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  padding: 1.5rem 0 0.75rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.home-highlight-card:hover {
+  border-top-color: var(--text-cream);
+}
+
+.home-highlight-card:focus-visible {
+  outline: 1px solid var(--text-cream);
+  outline-offset: 4px;
+}
+
+.home-highlight-label {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.home-highlight-card:hover .home-highlight-label {
+  color: var(--text-cream);
+  transform: translateX(2px);
+}
+
+.home-footer {
+  margin-top: 4rem;
+  padding-top: 1rem;
+}
+
+@media (max-width: 720px) {
+  .home-hero {
+    margin-top: 3.75rem;
+  }
+
+  .home-highlights {
+    margin-top: 4rem;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .home-highlight-card {
+    padding: 1.15rem 0 0.5rem;
+  }
+}

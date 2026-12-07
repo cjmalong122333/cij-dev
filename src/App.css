@@ -1,3 +1,15 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .app-shell {
   position: relative;
   min-height: 100svh;
@@ -6,6 +18,70 @@
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
+}
+
+/* Living Ambient Background Stage */
+.ambient-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ambient-aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(88px);
+  will-change: transform, opacity;
+}
+
+.ambient-aurora--one {
+  top: -18%;
+  left: -12%;
+  width: 58vw;
+  height: 58vw;
+  max-width: 720px;
+  max-height: 720px;
+  background: radial-gradient(
+    circle,
+    rgba(229, 220, 203, 0.085) 0%,
+    rgba(229, 220, 203, 0.025) 45%,
+    transparent 72%
+  );
+  animation: aurora-drift-one 22s ease-in-out infinite alternate;
+}
+
+.ambient-aurora--two {
+  right: -14%;
+  bottom: -20%;
+  width: 62vw;
+  height: 62vw;
+  max-width: 780px;
+  max-height: 780px;
+  background: radial-gradient(
+    circle,
+    rgba(164, 174, 194, 0.11) 0%,
+    rgba(112, 120, 136, 0.04) 48%,
+    transparent 72%
+  );
+  animation: aurora-drift-two 28s ease-in-out infinite alternate;
+}
+
+.ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ambient-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.65) 0.55px, transparent 0.55px);
+  background-size: 3px 3px;
 }
 
 /* Decorative concentric rings on the right edge */
@@ -17,12 +93,22 @@
   height: 520px;
   pointer-events: none;
   z-index: 0;
+  transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
+  transition:
+    top 0.5s ease,
+    right 0.5s ease,
+    width 0.5s ease,
+    height 0.5s ease;
 }
 
 .ambient-rings--home {
   top: 52%;
   right: -110px;
-  transform: translateY(-50%);
+  transform: translate3d(
+    var(--parallax-x, 0px),
+    calc(-50% + var(--parallax-y, 0px)),
+    0
+  );
   width: 580px;
   height: 580px;
 }
@@ -32,18 +118,111 @@
   inset: 0;
   border-radius: 9999px;
   border: 1px solid var(--ring-stroke);
+  will-change: transform, opacity;
+  animation: ring-breathe 11s ease-in-out infinite;
+}
+
+.ambient-rings span:nth-child(1) {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.045);
+  animation:
+    ring-breathe 11s ease-in-out infinite,
+    ring-orbit 90s linear infinite;
 }
 
 .ambient-rings span:nth-child(2) {
   inset: 58px;
+  animation-delay: -2.4s;
+  border-top-color: rgba(229, 220, 203, 0.12);
+  animation:
+    ring-breathe 11s ease-in-out -2.4s infinite,
+    ring-orbit-reverse 64s linear infinite;
 }
 
 .ambient-rings span:nth-child(3) {
   inset: 116px;
+  animation-delay: -4.8s;
 }
 
 .ambient-rings span:nth-child(4) {
   inset: 174px;
+  border-color: rgba(229, 220, 203, 0.07);
+  animation-delay: -7.2s;
+}
+
+@keyframes aurora-drift-one {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(7vw, 5vh, 0) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(3vw, 11vh, 0) scale(0.96);
+    opacity: 0.85;
+  }
+}
+
+@keyframes aurora-drift-two {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(-6vw, -6vh, 0) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-10vw, -2vh, 0) scale(0.95);
+    opacity: 0.82;
+  }
+}
+
+@keyframes ring-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.028);
+  }
+}
+
+@keyframes ring-orbit {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes ring-orbit-reverse {
+  from {
+    rotate: 360deg;
+  }
+  to {
+    rotate: 0deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-aurora,
+  .ambient-rings span {
+    animation: none;
+  }
+
+  .ambient-rings {
+    transform: none;
+  }
+
+  .ambient-rings--home {
+    transform: translateY(-50%);
+  }
 }
 
 .app-frame {

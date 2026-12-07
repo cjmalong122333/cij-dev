@@ -1,9 +1,16 @@
 import type { PageId } from '../components/Navbar'
+import { TypingWords } from '../components/TypingWords'
 import '../styles/home.css'
 
 interface HomeProps {
   onNavigate: (page: PageId) => void
 }
+
+const HOME_PILLARS: ReadonlyArray<string> = [
+  'Ideas',
+  'Development',
+  'Deployment',
+]
 
 const HOME_HIGHLIGHTS: ReadonlyArray<{ label: string; target: PageId }> = [
   { label: 'Projects', target: 'projects' },
@@ -21,6 +28,7 @@ export function Home({ onNavigate }: HomeProps) {
           <br />
           Malong
         </h1>
+        <TypingWords words={HOME_PILLARS} className="home-hero-typing" />
       </section>
 
       <section className="home-highlights" aria-label="Portfolio sections">

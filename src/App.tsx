@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { AmbientBackground } from './components/AmbientBackground'
 import { Navbar, type PageId } from './components/Navbar'
 import { About } from './pages/About'
 import { Certifications } from './pages/Certifications'
@@ -74,15 +75,7 @@ export function App() {
 
   return (
     <div className="app-shell">
-      <div
-        className={`ambient-rings${activePage === 'home' ? ' ambient-rings--home' : ''}`}
-        aria-hidden="true"
-      >
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
+      <AmbientBackground isHome={activePage === 'home'} />
 
       <div className="app-frame">
         <Navbar activePage={activePage} onNavigate={navigate} />
